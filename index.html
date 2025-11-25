@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Currículo Online - Natália Freires</title>
+
+<style>
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    background:linear-gradient(to right, rgb(63, 4, 95), rgb(92, 75, 247)); 
+}
+
+header {
+    background:linear-gradient(to rigth,rgb(92, 75, 247), rgb(63,4,95));
+    color: rgb(255, 255, 255);
+    text-align: center;
+    padding: 2rem;
+    border-bottom: 4px solid rgb(35, 84, 233);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+header p {
+    margin: 0.5rem 0 0 0;
+    font-size: 1.1rem;
+}
+
+main {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: rgb(255, 255, 255); /* painel branco */
+    border-radius: 8px;
+    border: 2px solid rgb(92, );
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+h2 {
+    color: rgb(59, 24, 92);
+    border-bottom: 2px solid #000;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem;
+    background:linear-gradient(to rigth, rgb( 95,0,255,(172, 24, 201))); /* cor lisa */
+    color: rgb(105, 26, 121);
+    margin-top: 2rem;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Natália Freires</h1>
+    <p>Estudante de Desenvolvimento WEB | HTML, CSS, JS E PHP</p>
+    <!-- Caixa do Relógio -->
+<div id="clock-box">
+    <div id="date">Carregando data...</div>
+    <div id="clock">00:00:00</div>
+</div>
+
+<!-- Script do Relógio + Data -->
+<script>
+    function updateClock() {
+        const clock = document.getElementById("clock");
+        const dateBox = document.getElementById("date");
+        const now = new Date();
+
+        // Horário
+        let h = String(now.getHours()).padStart(2, "0");
+        let m = String(now.getMinutes()).padStart(2, "0");
+        let s = String(now.getSeconds()).padStart(2, "0");
+        clock.textContent = `${h}:${m}:${s}`;
+
+        // Data
+        const dias = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
+        const meses = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+
+        let diaSemana = dias[now.getDay()];
+        let dia = now.getDate();
+        let mes = meses[now.getMonth()];
+        let ano = now.getFullYear();
+
+        dateBox.textContent = `${diaSemana}, ${dia} de ${mes} de ${ano}`;
+    }
+
+    // Atualiza a cada segundo
+    setInterval(updateClock, 1000);
+    updateClock();
+</script>
+
+<style>
+    #clock-box {
+        margin: 1rem auto 0;
+        padding: 10px 20px;
+        width: fit-content;
+        border: 2px solid rgba(0, 140, 255, 0.5);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(4px);
+        box-shadow: 0 0 10px rgba(0, 140, 255, 0.3);
+        text-align: center;
+    }
+
+    #clock {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #ffffff;
+        text-shadow: 0 0 6px rgba(255,255,255,0.3);
+        margin-top: 4px;
+    }
+
+    #date {
+        font-size: 1rem;
+        color: #e3e3e3;
+    }
+</style>
+</header>
+
+<main>
+
+<section id="sobre">
+    <h2>Sobre mim</h2>
+    <p>Sou Estudante de tecnologia com foco em Desenvolvimento WEB.
+       Tenho experiência em projetos com HTML, CSS, Javascript e Github Pages.
+       Busco aprimorar minhas habilidades para ingressar no mercado de trabalho como desenvolvedora Frontend.
+    </p>
+</section>
+
+<section id="formação">
+<h2>Formação</h2>
+<ul>
+    <li><strong>Curso Técnico em Informática</strong> 🏫 - ETEC Tiradentes (2024 - atual)</li>
+    <li><strong>Ensino Fundamental</strong> - Escola Meire De Jesus Ribeiro (2018 - atual)</li>
+</ul>
+</section>
+
+<section id="projetos">
+<h2>Projetos</h2>
+<ul>
+    <li><a href="#">Portfólio Pessoal</a> ✔️ – Site com meus projetos e contato</li>
+    <li><a href="#">Todo List</a> 🛜 – Lista de tarefas interativa</li>
+    <li><a href="#">Calculadora Simples</a> 🧮 – Calculadora funcional</li>
+</ul>
+</section>
+
+<section id="contato">
+<h2>Contato</h2>
+<p><strong>E-mail:</strong> natalia.bfreires2010@gmail.com</p>
+
+<p><strong>LinkedIn:</strong> 
+    <a href="https://www.linkedin.com/in/natalia-batista-241b50398/" target="_blank">
+        linkedin.com/in/natalia-batista-241b50398/
+    </a>
+</p>
+
+<p><strong>Github:</strong> 
+    <a href="https://github.com/natalia-freires" target="_blank">
+        github.com/natalia-freires
+    </a>
+</p>
+</section>
+
+</main>
+
+<footer>
+    © 2025 Natália Freires - Todos os direitos reservados.
+</footer>
+
+</body>
+</html>
